@@ -891,7 +891,7 @@ const PRAISE={
  find:["숨은 글자를 찾아냈네!","문장을 끝까지 살펴봤구나!","우아, 눈이 반짝반짝해!","낱말 속을 잘 들여다봤어!","꼭꼭 숨었는데 찾았네!"],
  right:["곰곰이 생각했구나!","뜻을 떠올려 봤구나!","배운 걸 잘 꺼내 썼어!","천천히 잘 살펴봤네!","생각하는 힘이 자랐어!"],
  retry:["다시 해 보길 잘했지?","포기하지 않아서 찾았어!","한 번 더 생각한 네가 최고야!"],
- soft:["괜찮아, 한 번 더 볼까?","괜찮아, 천천히 다시 보자!","아까워! 하나 더 골라 볼까?"],
+ soft:["괜찮아, 한 번 더 볼까?","괜찮아, 천천히 다시 보자!","아까워! 다시 골라 볼까?"],
  tell:["괜찮아, 같이 보면 돼!","어려웠지? 또 만나면 알게 돼!"]};
 const last={};
 function praise(k){const a=PRAISE[k];let i;do i=rnd(a.length);while(a.length>1&&i===last[k]);last[k]=i;msg=a[i];mood=/soft|tell/.test(k)?"kindly":"hop"}
@@ -1087,7 +1087,7 @@ function vQuiz(){
   cue=end?[msg,why.replace(": ",". ")]:tries?[msg]:[].concat(talk,q.o.map(o=>isC?BY[o].easy:o));
   return `<div class="main"><div class="q">${chip}<span>${ask}</span></div>${top}
   <div class="opts ${isC?"two":""}">${q.o.filter(o=>!end||o===q.a).map(o=>{const no=bad.includes(o)&&o!==q.a,yes=end&&o===q.a,lab=isC?BY[o].easy:o;return `<div class="opt ${no?"no":""} ${yes?"yes":""} ${no&&bad[bad.length-1]===o&&!end?"shake":""}"><button class="o" data-a="pick" data-o="${o}" ${no||end?"disabled":""}>${isC?pic(o):""}<span>${lab}</span>${yes?ICON.ok.replace("<svg",'<svg class="mk"'):""}</button></div>`}).join("")}</div>
-  ${end?`<div class="row rise" style="justify-content:center"><p class="mean">${why}</p></div>`:""}${friend(msg||(item===0?"천천히 골라도 돼!":"하나를 골라 봐!"))}</div><div class="foot">${end?`<button class="btn" data-a="next">${item+1<S.plan.quiz.length?"다음":"다 했어요"}${ICON.go}</button>`:""}</div>`;
+  ${end?`<div class="row rise" style="justify-content:center"><p class="mean">${why}</p></div>`:""}${friend(msg||(item===0?"천천히 골라도 돼!":"잘 보고 골라 봐!"))}</div><div class="foot">${end?`<button class="btn" data-a="next">${item+1<S.plan.quiz.length?"다음":"다 했어요"}${ICON.go}</button>`:""}</div>`;
 }
 function pick(b){
   if(done)return;const q=S.plan.quiz[item],o=b.dataset.o;
