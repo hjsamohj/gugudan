@@ -8,6 +8,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@700&family=Noto+Serif+KR:wght@700&display=swap">
 <style>
+/* 체험 막대는 긴 길을 내려 보는 동안에도 맨 위에 남아, 언제든 돌아갈 수 있음 */
+#pv:not(:empty){position:sticky;top:0;z-index:9}#pv:not(:empty)~#app .hbar{top:52px}
+body[data-g=home]:has(#pv .bar),body[data-g=bag]:has(#pv .bar){height:auto;min-height:100%}
+body[data-g=home]:has(#pv .bar) #app,body[data-g=bag]:has(#pv .bar) #app{min-height:calc(100vh - 104px)}
 /* 조각보: 하는 일마다 바탕 천의 색이 바뀌고, 카드는 꿰맨 천 조각, 진도는 실땀으로 보여 줌 */
 :root{color-scheme:light;--jjok:#27408b;--chija:#f4be3b;--ssuk:#8cc49a;--yeonji:#f0a0ae;--meok:#1b2136;--mosi:#f7f8f4;--red:#c13350;--good:#1f6b45;--goodbg:#d6eedb;--sun:#ffe08a;
  --g:var(--mosi);--on:var(--meok);--btn:var(--meok);--btnon:#fff;--soft:#4b5168;--hd:Hahmlet,"Noto Serif KR","Apple SD Gothic Neo",serif;--tx:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif}
